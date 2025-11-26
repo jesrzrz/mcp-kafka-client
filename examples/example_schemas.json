@@ -1,0 +1,156 @@
+{
+  "simple_user_schema": {
+    "type": "record",
+    "name": "User",
+    "namespace": "com.example.users",
+    "doc": "Simple user record",
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "doc": "User unique identifier"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "doc": "User full name"
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "doc": "User email address"
+      },
+      {
+        "name": "age",
+        "type": ["null", "int"],
+        "default": null,
+        "doc": "User age (optional)"
+      },
+      {
+        "name": "created_at",
+        "type": "long",
+        "doc": "Timestamp of user creation (epoch millis)"
+      }
+    ]
+  },
+  "complex_order_schema": {
+    "type": "record",
+    "name": "Order",
+    "namespace": "com.example.orders",
+    "doc": "E-commerce order record",
+    "fields": [
+      {
+        "name": "order_id",
+        "type": "string",
+        "doc": "Unique order identifier"
+      },
+      {
+        "name": "customer_id",
+        "type": "string",
+        "doc": "Customer identifier"
+      },
+      {
+        "name": "status",
+        "type": {
+          "type": "enum",
+          "name": "OrderStatus",
+          "symbols": ["PENDING", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"]
+        },
+        "doc": "Current order status"
+      },
+      {
+        "name": "items",
+        "type": {
+          "type": "array",
+          "items": {
+            "type": "record",
+            "name": "OrderItem",
+            "fields": [
+              {
+                "name": "product_id",
+                "type": "string"
+              },
+              {
+                "name": "quantity",
+                "type": "int"
+              },
+              {
+                "name": "price",
+                "type": "double"
+              }
+            ]
+          }
+        },
+        "doc": "List of items in the order"
+      },
+      {
+        "name": "total_amount",
+        "type": "double",
+        "doc": "Total order amount"
+      },
+      {
+        "name": "metadata",
+        "type": {
+          "type": "map",
+          "values": "string"
+        },
+        "default": {},
+        "doc": "Additional metadata as key-value pairs"
+      },
+      {
+        "name": "created_at",
+        "type": "long",
+        "doc": "Order creation timestamp (epoch millis)"
+      },
+      {
+        "name": "updated_at",
+        "type": ["null", "long"],
+        "default": null,
+        "doc": "Last update timestamp (epoch millis)"
+      }
+    ]
+  },
+  "event_schema": {
+    "type": "record",
+    "name": "Event",
+    "namespace": "com.example.events",
+    "doc": "Generic event record",
+    "fields": [
+      {
+        "name": "event_id",
+        "type": "string",
+        "doc": "Unique event identifier"
+      },
+      {
+        "name": "event_type",
+        "type": "string",
+        "doc": "Type of event"
+      },
+      {
+        "name": "timestamp",
+        "type": "long",
+        "doc": "Event timestamp (epoch millis)"
+      },
+      {
+        "name": "user_id",
+        "type": ["null", "string"],
+        "default": null,
+        "doc": "User who triggered the event"
+      },
+      {
+        "name": "properties",
+        "type": {
+          "type": "map",
+          "values": "string"
+        },
+        "default": {},
+        "doc": "Event properties"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "doc": "Event source system"
+      }
+    ]
+  }
+}

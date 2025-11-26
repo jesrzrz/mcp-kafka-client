@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kafka_mcp"]
+
+[project]
+name = "kafka-mcp-server"
+version = "0.1.0"
+description = "MCP server for Kafka with Schema Registry and Azure EntraID authentication"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Jesus Rodriguez" }
+]
+
+dependencies = [
+    "mcp>=1.0.0",
+    "confluent-kafka>=2.3.0",
+    "avro>=1.11.3",
+    "azure-identity>=1.15.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "mypy>=1.5.0",
+    "ruff>=0.1.0"
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true

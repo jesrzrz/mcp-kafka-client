@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "kafka": {
+      "command": "python",
+      "args": ["-m", "kafka_mcp.server"],
+      "cwd": "/Users/tu-usuario/Documents/mcps/kafka-mcp-server",
+      "env": {
+        "KAFKA_BOOTSTRAP_SERVERS": "kafka-broker.example.com:9092",
+        "AZURE_TENANT_ID": "12345678-1234-1234-1234-123456789012",
+        "AZURE_CLIENT_ID": "87654321-4321-4321-4321-210987654321",
+        "AZURE_CLIENT_SECRET": "tu-client-secret-aqui",
+        "AZURE_SCOPE": "https://kafka-resource.azure.com/.default",
+        "SCHEMA_REGISTRY_URL": "https://schema-registry.example.com",
+        "KAFKA_SECURITY_PROTOCOL": "SASL_SSL",
+        "KAFKA_SASL_MECHANISM": "OAUTHBEARER"
+      }
+    }
+  }
+}
